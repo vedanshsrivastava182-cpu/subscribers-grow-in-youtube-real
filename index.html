@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vedansh Growth</title>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: black;
+  color: white;
+}
+
+input, button {
+  padding: 12px;
+  margin: 10px;
+  width: 250px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Enter Your gmail and space and gmail password</h1>
+
+<input type="number" id="subs" placeholder="e.g. 1000"><br>
+<input type="email" id="email" placeholder="Enter your email"><br>
+
+<button onclick="sendData()">Start Growth</button>
+
+<p style="font-size:12px;">
+We use your email only to contact you about your growth.
+</p>
+
+<script>
+(function(){
+  emailjs.init("YOUR_PUBLIC_KEY"); // EmailJS public key
+})();
+
+function sendData(){
+  let subs = document.getElementById("subs").value;
+  let email = document.getElementById("email").value;
+
+  if(subs == "" || email == ""){
+    alert("Please fill all fields");
+    return;
+  }
+
+  let params = {
+    user_email: email,
+    subscribers: subs
+  };
+
+  emailjs.send("parivanshfilms@gmail.com", "YOUR_TEMPLATE_ID", params)
+  .then(function(res){
+    alert("Submitted Successfully 🚀");
+  }, function(err){
+    alert("Failed ❌");
+  });
+}
+</script>
+
+</body>
+</html>
